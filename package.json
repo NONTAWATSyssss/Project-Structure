@@ -12,7 +12,8 @@
     "dev": "concurrently --kill-others --names frontend,backend \"npm run dev:frontend\" \"npm run dev:backend\"",
     "dev:frontend": "npm run dev --workspace frontend",
     "dev:backend": "npm run dev --workspace backend",
-    "build": "npm run build --workspace frontend"
+    "build": "npm run build --workspace frontend",
+    "start:backend": "npm run start --workspace backend"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
