@@ -1,5 +1,10 @@
-import HomePage from './pages/main/HomePage.jsx'
+import AppLayout from './components/layout/AppLayout.jsx'
+import HomePage from './pages/HomePage.jsx'
 
 export default function App() {
-  return <HomePage />
+  return (
+    <AppLayout>
+      <HomePage />
+    </AppLayout>
+  )
 }

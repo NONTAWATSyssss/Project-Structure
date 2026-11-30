@@ -1,12 +1,11 @@
-import express from 'express'
+import app from './app.js'
 
-import healthRouter from './routes/health.js'
+const host = process.env.HOST || '127.0.0.1'
+const port = Number(process.env.PORT || 3000)
 
-const app = express()
-const host = '127.0.0.1'
-const port = 3000
-
-app.use('/api/health', healthRouter)
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new RangeError('PORT must be an integer between 1 and 65535')
+}
 
 app.listen(port, host, (error) => {
   if (error) {
