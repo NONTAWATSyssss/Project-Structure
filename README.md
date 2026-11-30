@@ -1,8 +1,12 @@
-# STDLearning
+# Project-Structure
 
 **โครงเริ่มต้นสำหรับเว็บ Full-stack** ใช้ React, Vite และ Tailwind CSS ทำหน้าเว็บ และใช้ Express ทำ API ทั้งสองฝั่งอยู่ใน npm workspaces เดียวกัน จึงติดตั้งและรันจากโฟลเดอร์หลักได้
 
-[🚀 เริ่มใช้งาน](#quick-start) · [🗂️ โครงสร้าง](#project-structure) · [🧩 เพิ่มฟีเจอร์](#add-a-feature) · [⚙️ ตั้งค่า](#environment) · [🌐 นำขึ้นใช้งาน](#deployment)
+: [🚀 เริ่มใช้งาน](#quick-start) 
+: [🗂️ โครงสร้าง](#project-structure) 
+: [🧩 เพิ่มฟีเจอร์](#add-a-feature) 
+: [⚙️ ตั้งค่า](#environment) 
+: [🌐 นำขึ้นใช้งาน](#deployment)
 
 <a name="quick-start"></a>
 
