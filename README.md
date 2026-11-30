@@ -19,6 +19,7 @@ npm run dev
 | --- | --- |
 | `frontend/src/main.jsx` | เริ่ม React และโหลด CSS |
 | `frontend/src/App.jsx` | ประกอบหน้าระดับแอป |
+| `frontend/src/components/layout/AppLayout.jsx` | โครงหน้าหลักที่ใช้ร่วมกันได้ |
 | `frontend/src/pages/HomePage.jsx` | หน้าแรกที่ใช้เป็นจุดเริ่มต้น |
 | `frontend/vite.config.js` | ตั้งค่า Vite, Tailwind CSS และ proxy สำหรับพัฒนา |
 | `backend/src/app.js` | ประกอบ Express และลงทะเบียนเส้นทาง |
@@ -26,6 +27,14 @@ npm run dev
 | `backend/src/server.js` | เริ่ม HTTP server |
 
 เพิ่มหน้าใน `frontend/src/pages/` และเพิ่ม API ใน `backend/src/routes/` ได้เลย เมื่อฟีเจอร์อย่าง `courses` เริ่มมี UI, hooks หรือ logic หลายไฟล์ ให้เพิ่ม `src/features/courses/` ใน workspace ที่ต้องใช้ ดูรายละเอียดใน [แนวทางจัดไฟล์](./AGENTS.md)
+
+## Layout ของแต่ละหน้า
+
+| หน้า | Layout | ใช้ร่วมกับ |
+| --- | --- | --- |
+| `HomePage` (`/`) | `AppLayout` | หน้าอื่นที่ใช้โครงหน้าหลักแบบเดียวกัน |
+
+ดูว่าหน้าไหนใช้ layout อะไรได้จาก [App.jsx](./frontend/src/App.jsx) เก็บการจัดวางเฉพาะหน้าในไฟล์ของหน้านั้น เพิ่มไฟล์ใน `components/layout/` เมื่อมีหน้าที่ต้องใช้โครงหลักต่างออกไป เช่น ส่วน Dashboard ที่มีแถบเมนูด้านข้างร่วมกัน
 
 ## คำสั่งเพิ่มเติม
 
