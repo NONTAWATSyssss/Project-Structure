@@ -13,21 +13,53 @@ npm run dev
 
 เปิด <http://127.0.0.1:5173/api/health> เพื่อทดสอบการเชื่อมต่อ Vite จะส่งคำขอไปยัง Express ที่ `127.0.0.1:3000` และได้ HTTP 200 พร้อม JSON `{"status":"ok"}` โค้ด Frontend ใช้ `fetch('/api/health')` ได้
 
-## ตำแหน่งไฟล์
+## โครงสร้างโปรเจกต์
+
+### Frontend
+
+| ตำแหน่งใน `frontend/` | หน้าที่ |
+| --- | --- |
+| `public/` | ไฟล์ที่เปิดผ่าน URL คงที่ เช่น `robots.txt` |
+| `src/assets/` | รูป ฟอนต์ และไอคอนที่ import จากโค้ด |
+| `src/components/` | UI ที่ใช้ร่วมกันหลายหน้า |
+| `src/pages/` | หน้าและเนื้อหาเฉพาะหน้า เริ่มจาก `HomePage.jsx` |
+| `src/hooks/` | Custom hooks |
+| `src/context/` | React Context และ providers |
+| `src/services/` | ฟังก์ชันเรียก API และบริการภายนอก |
+| `src/utils/` | ฟังก์ชันช่วยงานทั่วไป |
+| `src/layout/` | โครงหน้าที่ใช้ร่วมกัน เริ่มจาก `AppLayout.jsx` |
+| `src/App.jsx` | ระบุหน้าและ layout ที่ใช้ |
+| `src/main.jsx` | เริ่ม React และโหลด CSS |
+| `src/index.css` | สไตล์ที่ใช้ทั้งแอปและการนำเข้า Tailwind CSS |
+| `.env.example` | ตัวอย่างค่าที่ใช้กับ Vite proxy |
+| `vite.config.js` | ตั้งค่า Vite, Tailwind CSS และ proxy สำหรับพัฒนา |
+
+### Backend
+
+| ตำแหน่งใน `backend/` | หน้าที่ |
+| --- | --- |
+| `src/config/` | การตั้งค่าแอป เริ่มจาก `http.js` ที่อ่าน `HOST` และตรวจสอบ `PORT` |
+| `src/controllers/` | ตัวจัดการคำขอและคำตอบ HTTP |
+| `src/models/` | โมเดลสำหรับการเข้าถึงข้อมูล |
+| `src/routes/` | เส้นทาง API เริ่มจาก `health.js` |
+| `src/middleware/` | Middleware ที่ใช้กับคำขอ HTTP |
+| `src/services/` | กฎและขั้นตอนการทำงานของระบบ |
+| `src/utils/` | ฟังก์ชันช่วยงานทั่วไป |
+| `src/app.js` | ประกอบ Express และลงทะเบียนเส้นทาง |
+| `src/server.js` | เริ่ม HTTP server |
+| `.env.example` | ตัวอย่างค่า `HOST` และ `PORT` |
+
+### Database และไฟล์ระดับโปรเจกต์
 
 | ตำแหน่ง | หน้าที่ |
 | --- | --- |
-| `frontend/src/main.jsx` | เริ่ม React และโหลด CSS |
-| `frontend/src/App.jsx` | ประกอบหน้าระดับแอป |
-| `frontend/src/layout/AppLayout.jsx` | โครงหน้าหลักที่ใช้ร่วมกันได้ |
-| `frontend/src/pages/HomePage.jsx` | หน้าแรกที่ใช้เป็นจุดเริ่มต้น |
-| `frontend/vite.config.js` | ตั้งค่า Vite, Tailwind CSS และ proxy สำหรับพัฒนา |
-| `backend/src/app.js` | ประกอบ Express และลงทะเบียนเส้นทาง |
-| `backend/src/config/http.js` | อ่านค่า `HOST` และตรวจสอบ `PORT` |
-| `backend/src/routes/health.js` | ตรวจสอบว่า API ตอบสนอง |
-| `backend/src/server.js` | เริ่ม HTTP server |
+| `database/schema.sql` | ไฟล์ตั้งต้นสำหรับนิยามตารางเมื่อเริ่มใช้ฐานข้อมูล |
+| `.gitignore` | ระบุไฟล์สำหรับเครื่องนักพัฒนาและไฟล์ผลลัพธ์ที่ Git ข้าม |
+| `package.json` | กำหนด workspaces และคำสั่งของโปรเจกต์ |
+| `package-lock.json` | ล็อกเวอร์ชัน dependencies ของทั้งสอง workspace |
+| `README.md` | วิธีเริ่มใช้งานและแผนผังโปรเจกต์ |
 
-เพิ่มหน้าใน `frontend/src/pages/` และเพิ่ม API ใน `backend/src/routes/` ได้เลย ดูแนวทางเพิ่มเติมใน [AGENTS.md](./AGENTS.md)
+โฟลเดอร์ที่รอไฟล์โค้ดมี `.gitkeep` เพื่อให้ปรากฏบน GitHub ดูแนวทางวางไฟล์เพิ่มเติมได้ใน [AGENTS.md](./AGENTS.md)
 
 ## Layout ของแต่ละหน้า
 
@@ -37,26 +69,16 @@ npm run dev
 
 ดูว่าหน้าไหนใช้ layout อะไรได้จาก [App.jsx](./frontend/src/App.jsx) เก็บการจัดวางเฉพาะหน้าในไฟล์ของหน้านั้น เพิ่มไฟล์ใน `frontend/src/layout/` เมื่อมีหน้าที่ต้องใช้โครงหลักต่างออกไป เช่น ส่วน Dashboard ที่มีแถบเมนูด้านข้างร่วมกัน
 
-## โฟลเดอร์สำหรับต่อยอด
+## ตั้งค่า Environment
 
-สร้างแต่ละโฟลเดอร์เมื่อมีไฟล์แรกที่ใช้งานจริง
+ค่าเริ่มต้นใช้ได้ทันที หากต้องปรับค่า ให้คัดลอก `.env.example` เป็น `.env` ใน `frontend/` หรือ `backend/` ตามฝั่งที่ต้องการ Git ติดตามเฉพาะไฟล์ตัวอย่าง
 
-| ตำแหน่ง | ใช้เมื่อ |
+| ไฟล์ | ค่าที่ใช้ |
 | --- | --- |
-| `frontend/public/` | มีไฟล์ที่ต้องเปิดผ่าน URL คงที่ เช่น `robots.txt` |
-| `frontend/src/assets/` | มีรูป ฟอนต์ หรือไอคอนที่ import จากโค้ด |
-| `frontend/src/components/` | มี UI ที่ใช้ร่วมกันหลายหน้า เช่น ปุ่มหรือช่องกรอกข้อมูล |
-| `frontend/src/services/` | มีฟังก์ชันเรียก API ที่ใช้ร่วมกันหลายฟีเจอร์ |
-| `frontend/src/features/<ชื่อฟีเจอร์>/` | ฟีเจอร์หนึ่งมี UI, hooks หรือการเรียก API เฉพาะของตัวเองหลายไฟล์ |
-| `frontend/src/hooks/` | มี custom hooks ที่ใช้ร่วมกันหลายฟีเจอร์ |
-| `frontend/src/context/` | ใช้ React Context สำหรับข้อมูลที่หลายส่วนของแอปต้องอ่านร่วมกัน |
-| `frontend/src/redux/` | เลือกใช้ Redux สำหรับ state ของแอป |
-| `frontend/src/utils/` หรือ `backend/src/utils/` | มีฟังก์ชันช่วยงานที่ใช้ร่วมกันในฝั่งนั้น |
-| `backend/src/controllers/` | ตัวจัดการคำขอเริ่มแยกจากการประกาศ route |
-| `backend/src/middleware/` | มี middleware ที่ใช้ร่วมกันหลาย route |
-| `backend/src/services/` | มีกฎของระบบที่ต้องเรียกใช้จาก route หรือ controller |
-| `backend/src/models/` | ใช้ ORM ที่มีโมเดลหรือ schema ในโค้ด Backend |
-| `database/` | เริ่มเก็บ schema และ migrations ของฐานข้อมูล |
+| `backend/.env` | `HOST` และ `PORT` สำหรับ Express ค่าเริ่มต้นคือ `127.0.0.1` และ `3000` |
+| `frontend/.env` | `API_PROXY_TARGET` สำหรับระบุปลายทางของ Vite dev proxy ค่าเริ่มต้นคือ `http://127.0.0.1:3000` |
+
+ถ้าเปลี่ยน `PORT` ใน `backend/.env` ให้ตั้ง `API_PROXY_TARGET` ใน `frontend/.env` ให้ตรงกัน หากตั้ง `PORT` จาก environment ของ shell ก่อนรัน `npm run dev` ทั้งสองฝั่งจะใช้พอร์ตนั้นเป็นค่าเริ่มต้นสำหรับ API โดย Vite ให้ `API_PROXY_TARGET` มีลำดับก่อน
 
 ## คำสั่งเพิ่มเติม
 
@@ -71,4 +93,4 @@ npm run dev
 
 ให้โฮสต์เสิร์ฟ `frontend/dist/` และส่งคำขอ `/api/*` จากโดเมนเดียวกันไปยัง Express โดยคงพาธ `/api` ไว้
 
-Express อ่าน `HOST` และ `PORT` จาก environment ค่าเริ่มต้นคือ `127.0.0.1` และ `3000` ตามลำดับ ตั้ง `HOST=0.0.0.0` เมื่อแพลตฟอร์มต้องเชื่อมต่อจากภายนอกคอนเทนเนอร์ ขณะพัฒนา หากต้องเปลี่ยนพอร์ต Backend ให้ตั้ง `PORT` ก่อนรัน `npm run dev` เพื่อให้ทั้ง Express และ Vite ใช้พอร์ต API เดียวกัน
+ตั้ง `HOST=0.0.0.0` เมื่อแพลตฟอร์มต้องเชื่อมต่อกับ Express จากภายนอกคอนเทนเนอร์
