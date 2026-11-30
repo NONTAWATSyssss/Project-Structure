@@ -19,14 +19,15 @@ npm run dev
 | --- | --- |
 | `frontend/src/main.jsx` | เริ่ม React และโหลด CSS |
 | `frontend/src/App.jsx` | ประกอบหน้าระดับแอป |
-| `frontend/src/components/layout/AppLayout.jsx` | โครงหน้าหลักที่ใช้ร่วมกันได้ |
+| `frontend/src/layout/AppLayout.jsx` | โครงหน้าหลักที่ใช้ร่วมกันได้ |
 | `frontend/src/pages/HomePage.jsx` | หน้าแรกที่ใช้เป็นจุดเริ่มต้น |
 | `frontend/vite.config.js` | ตั้งค่า Vite, Tailwind CSS และ proxy สำหรับพัฒนา |
 | `backend/src/app.js` | ประกอบ Express และลงทะเบียนเส้นทาง |
+| `backend/src/config/http.js` | อ่านค่า `HOST` และตรวจสอบ `PORT` |
 | `backend/src/routes/health.js` | ตรวจสอบว่า API ตอบสนอง |
 | `backend/src/server.js` | เริ่ม HTTP server |
 
-เพิ่มหน้าใน `frontend/src/pages/` และเพิ่ม API ใน `backend/src/routes/` ได้เลย เมื่อฟีเจอร์อย่าง `courses` เริ่มมี UI, hooks หรือ logic หลายไฟล์ ให้เพิ่ม `src/features/courses/` ใน workspace ที่ต้องใช้ ดูรายละเอียดใน [แนวทางจัดไฟล์](./AGENTS.md)
+เพิ่มหน้าใน `frontend/src/pages/` และเพิ่ม API ใน `backend/src/routes/` ได้เลย ดูแนวทางเพิ่มเติมใน [AGENTS.md](./AGENTS.md)
 
 ## Layout ของแต่ละหน้า
 
@@ -34,7 +35,28 @@ npm run dev
 | --- | --- | --- |
 | `HomePage` (`/`) | `AppLayout` | หน้าอื่นที่ใช้โครงหน้าหลักแบบเดียวกัน |
 
-ดูว่าหน้าไหนใช้ layout อะไรได้จาก [App.jsx](./frontend/src/App.jsx) เก็บการจัดวางเฉพาะหน้าในไฟล์ของหน้านั้น เพิ่มไฟล์ใน `components/layout/` เมื่อมีหน้าที่ต้องใช้โครงหลักต่างออกไป เช่น ส่วน Dashboard ที่มีแถบเมนูด้านข้างร่วมกัน
+ดูว่าหน้าไหนใช้ layout อะไรได้จาก [App.jsx](./frontend/src/App.jsx) เก็บการจัดวางเฉพาะหน้าในไฟล์ของหน้านั้น เพิ่มไฟล์ใน `frontend/src/layout/` เมื่อมีหน้าที่ต้องใช้โครงหลักต่างออกไป เช่น ส่วน Dashboard ที่มีแถบเมนูด้านข้างร่วมกัน
+
+## โฟลเดอร์สำหรับต่อยอด
+
+สร้างแต่ละโฟลเดอร์เมื่อมีไฟล์แรกที่ใช้งานจริง
+
+| ตำแหน่ง | ใช้เมื่อ |
+| --- | --- |
+| `frontend/public/` | มีไฟล์ที่ต้องเปิดผ่าน URL คงที่ เช่น `robots.txt` |
+| `frontend/src/assets/` | มีรูป ฟอนต์ หรือไอคอนที่ import จากโค้ด |
+| `frontend/src/components/` | มี UI ที่ใช้ร่วมกันหลายหน้า เช่น ปุ่มหรือช่องกรอกข้อมูล |
+| `frontend/src/services/` | มีฟังก์ชันเรียก API ที่ใช้ร่วมกันหลายฟีเจอร์ |
+| `frontend/src/features/<ชื่อฟีเจอร์>/` | ฟีเจอร์หนึ่งมี UI, hooks หรือการเรียก API เฉพาะของตัวเองหลายไฟล์ |
+| `frontend/src/hooks/` | มี custom hooks ที่ใช้ร่วมกันหลายฟีเจอร์ |
+| `frontend/src/context/` | ใช้ React Context สำหรับข้อมูลที่หลายส่วนของแอปต้องอ่านร่วมกัน |
+| `frontend/src/redux/` | เลือกใช้ Redux สำหรับ state ของแอป |
+| `frontend/src/utils/` หรือ `backend/src/utils/` | มีฟังก์ชันช่วยงานที่ใช้ร่วมกันในฝั่งนั้น |
+| `backend/src/controllers/` | ตัวจัดการคำขอเริ่มแยกจากการประกาศ route |
+| `backend/src/middleware/` | มี middleware ที่ใช้ร่วมกันหลาย route |
+| `backend/src/services/` | มีกฎของระบบที่ต้องเรียกใช้จาก route หรือ controller |
+| `backend/src/models/` | ใช้ ORM ที่มีโมเดลหรือ schema ในโค้ด Backend |
+| `database/` | เริ่มเก็บ schema และ migrations ของฐานข้อมูล |
 
 ## คำสั่งเพิ่มเติม
 
